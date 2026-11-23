@@ -1,0 +1,7 @@
+.env
+memory/memory.json.tmp
+# 编译产物
+web-builder-agent
+web-builder-agent.exe
+# 运行生成物
+.screenshots/

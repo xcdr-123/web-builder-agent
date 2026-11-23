@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MallHub 极物商城 · 好物不贵，一站购齐</title>
+  <meta name="description" content="MallHub 极物商城首页：数码、服饰、家居、美妆一站式购物，每日爆款秒杀，正品保障。" />
+  <link rel="stylesheet" href="mall.css" />
+</head>
+<body>
+
+  <!-- 顶部公告条 -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span class="topbar-note">🎉 新用户首单立减 <b>¥30</b>，全场满 ¥299 免运费</span>
+      <nav class="topbar-links" aria-label="顶部快捷入口">
+        <a href="#orders">我的订单</a>
+        <a href="#coupon">领券中心</a>
+        <a href="#cart">购物车</a>
+        <a href="#service">帮助中心</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- 页头 + 导航 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo" aria-label="MallHub 极物商城">
+        <span class="logo-mark">M</span>
+        <span class="logo-text">MallHub<em>极物商城</em></span>
+      </a>
+
+      <form class="search-box" role="search" aria-label="商品搜索">
+        <label class="sr-only" for="search-input">搜索商品</label>
+        <input id="search-input" type="search" placeholder="搜索 手机 / 耳机 / 连衣裙 / 咖啡机…" />
+        <button type="submit" class="btn-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg>
+          搜索
+        </button>
+      </form>
+
+      <div class="header-actions">
+        <button class="header-item" type="button" id="btn-account">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c1.3-3.6 4.1-5.3 7.5-5.3s6.2 1.7 7.5 5.3"/></svg>
+          <span class="header-label">你好，请登录</span>
+        </button>
+
+        <button class="header-item cart-btn" type="button" id="btn-open-cart" aria-label="打开购物车">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.3 11h10.3"/><path d="M6.5 8.5H21l-1.9 6.6a1 1 0 0 1-1 .7H7"/><circle cx="9.5" cy="19.4" r="1.5"/><circle cx="17.5" cy="19.4" r="1.5"/></svg>
+          <span class="header-label">购物车</span>
+          <span class="cart-badge" id="cart-badge" hidden>0</span>
+        </button>
+      </div>
+
+      <button class="menu-toggle" id="btn-menu" type="button" aria-label="展开分类菜单" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <nav class="main-nav" id="main-nav" aria-label="主导航">
+      <div class="container nav-inner">
+        <button class="nav-cat" type="button" id="btn-cat">全部分类 <span class="caret">▾</span></button>
+        <ul class="nav-list">
+          <li><a href="#products" class="active">今日推荐</a></li>
+          <li><a href="#flash">限时秒杀</a></li>
+          <li><a href="#products">服饰鞋包</a></li>
+          <li><a href="#products">数码家电</a></li>
+          <li><a href="#products">家居生活</a></li>
+          <li><a href="#products">美妆个护</a></li>
+          <li><a href="#promo">品牌闪购</a></li>
+          <li><a href="#footer" class="nav-hot">🔥 更多专题</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 轮播 -->
+    <section class="hero" aria-label="首页轮播">
+      <div class="hero-track" id="hero-track">
+        <article class="slide slide-1">
+          <div class="slide-copy">
+            <p class="slide-tag">618 年中大促 · 6.16 — 6.20</p>
+            <h1 class="slide-title">数码焕新季<br />全场低至 <em>5 折</em></h1>
+            <p class="slide-desc">手机、耳机、平板、智能手表，爆款直降最高 ¥1200，还支持 12 期免息。</p>
+            <div class="slide-actions">
+              <a href="#flash" class="btn btn-light">立即抢购</a>
+              <a href="#products" class="btn btn-ghost">浏览数码好物</a>
+            </div>
+          </div>
+          <div class="slide-art" aria-hidden="true">🎧</div>
+        </article>
+
+        <article class="slide slide-2">
+          <div class="slide-copy">
+            <p class="slide-tag">家居好物节 · 每周五上新</p>
+            <h1 class="slide-title">把理想的家<br />搬回家 <em>满 399 减 60</em></h1>
+            <p class="slide-desc">床品、香薰、收纳、灯具，200+ 件设计师家居单品，7 天无理由退换。</p>
+            <div class="slide-actions">
+              <a href="#products" class="btn btn-light">进入家居馆</a>
+              <a href="#footer" class="btn btn-ghost">查看清单</a>
+            </div>
+          </div>
+          <div class="slide-art" aria-hidden="true">🛋️</div>
+        </article>
+
+        <article class="slide slide-3">
+          <div class="slide-copy">
+            <p class="slide-tag">美妆狂欢 · 会员日</p>
+            <h1 class="slide-title">美妆囤货季<br />第二件 <em>半价</em></h1>
+            <p class="slide-desc">护肤彩妆大牌正品，加购 2 件自动半价，赠同款小样 3 件。</p>
+            <div class="slide-actions">
+              <a href="#products" class="btn btn-light">去凑单</a>
+              <a href="#footer" class="btn btn-ghost">领券再省</a>
+            </div>
+          </div>
+          <div class="slide-art" aria-hidden="true">💄</div>
+        </article>
+      </div>
+
+      <button class="hero-arrow hero-prev" id="hero-prev" type="button" aria-label="上一张">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+      </button>
+      <button class="hero-arrow hero-next" id="hero-next" type="button" aria-label="下一张">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+      </button>
+
+      <div class="hero-dots" id="hero-dots" role="tablist" aria-label="轮播指示器"></div>
+    </section>
+
+    <!-- 服务承诺 -->
+    <section class="services">
+      <div class="container services-grid">
+        <div class="service-item"><span class="service-icon">🚚</span><p><b>极速物流</b>次日达 · 支持自提</p></div>
+        <div class="service-item"><span class="service-icon">✅</span><p><b>正品保障</b>假一赔十 · 支持验货</p></div>
+        <div class="service-item"><span class="service-icon">↩️</span><p><b>无忧退换</b>7 天无理由退换货</p></div>
+        <div class="service-item"><span class="service-icon">💬</span><p><b>专属客服</b>7×24 小时在线</p></div>
+      </div>
+    </section>
+
+    <!-- 分类入口 -->
+    <section class="category" aria-label="热门分类">
+      <div class="container">
+        <h2 class="section-title"><span>热门分类</span><small>10 大品类 · 一件起送</small></h2>
+        <div class="cat-grid" id="cat-grid"></div>
+      </div>
+    </section>
+
+    <!-- 商品网格 -->
+    <section class="products" id="products">
+      <div class="container">
+        <h2 class="section-title"><span>今日爆款</span><small id="product-count">为你精选 8 件好物</small></h2>
+
+        <div class="toolbar">
+          <div class="filter-tabs" id="filter-tabs" role="tablist" aria-label="商品分类筛选"></div>
+          <div class="sort-box">
+            <span>排序</span>
+            <select id="sort-select" aria-label="排序方式">
+              <option value="recommend">推荐</option>
+              <option value="sold">销量优先</option>
+              <option value="price-asc">价格从低到高</option>
+              <option value="price-desc">价格从高到低</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="product-grid" id="product-grid"></div>
+      </div>
+    </section>
+
+    <!-- 促销横幅 -->
+    <section class="promo" id="promo">
+      <div class="container promo-grid">
+        <article class="promo-card promo-a">
+          <p class="promo-tag">限时秒杀 · 每日 10:00</p>
+          <h3>百亿补贴专区</h3>
+          <p class="promo-desc">官方直补 ¥200 起，手慢无</p>
+          <a href="#products" class="btn btn-light">去秒杀</a>
+        </article>
+        <article class="promo-card promo-b">
+          <p class="promo-tag">品牌闪购 · 新客专享</p>
+          <h3>大牌美妆第二件半价</h3>
+          <p class="promo-desc">加购 2 件自动立减，赠同款小样</p>
+          <a href="#products" class="btn btn-dark">立即加购</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-about">
+          <a href="#" class="logo logo-footer"><span class="logo-mark">M</span><span class="logo-text">MallHub<em>极物商城</em></span></a>
+          <p>精选全球好物，用可靠的价格与体验，让每次购物都简单一点。</p>
+          <div class="footer-social" aria-label="社交媒体">
+            <a href="#" aria-label="微博">微博</a>
+            <a href="#" aria-label="微信">微信</a>
+            <a href="#" aria-label="小红书">小红书</a>
+            <a href="#" aria-label="抖音">抖音</a>
+          </div>
+        </div>
+
+        <nav class="footer-col" aria-label="购物指南">
+          <h4>购物指南</h4>
+          <a href="#">购物流程</a><a href="#">会员介绍</a><a href="#">常见问题</a><a href="#">联系客服</a>
+        </nav>
+        <nav class="footer-col" aria-label="配送与支付">
+          <h4>配送与支付</h4>
+          <a href="#">配送方式</a><a href="#">支付方式</a><a href="#">发票与保修</a><a href="#">售后政策</a>
+        </nav>
+        <nav class="footer-col" aria-label="关于我们">
+          <h4>关于 MallHub</h4>
+          <a href="#">关于我们</a><a href="#">商家入驻</a><a href="#">招贤纳士</a><a href="#">联系我们</a>
+        </nav>
+
+        <div class="footer-news">
+          <h4>订阅上新与优惠</h4>
+          <p>每周一封，只发真正有用的折扣。</p>
+          <form class="news-form" id="news-form">
+            <label class="sr-only" for="news-email">邮箱地址</label>
+            <input id="news-email" type="email" required placeholder="输入你的邮箱" />
+            <button type="submit" class="btn btn-primary">订阅</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 MallHub 极物商城 · 本页面为演示页面，商品与价格均为示例数据</p>
+        <p class="footer-badges"><span>正品保障</span><span>隐私政策</span><span>使用条款</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 购物车抽屉 -->
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-hidden="true" aria-label="购物车">
+    <header class="drawer-head">
+      <h3>我的购物车 <small id="cart-count">0 件</small></h3>
+      <button class="drawer-close" id="btn-close-cart" type="button" aria-label="关闭购物车">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </header>
+
+    <div class="drawer-body" id="cart-body"></div>
+
+    <footer class="drawer-foot" id="cart-foot" hidden>
+      <div class="cart-total">
+        <span>合计</span>
+        <strong id="cart-total">¥0.00</strong>
+      </div>
+      <p class="cart-save" id="cart-save">已享优惠 ¥0.00 · 免运费</p>
+      <button class="btn btn-primary btn-checkout" type="button" id="btn-checkout">去结算</button>
+    </footer>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="mall.js"></script>
+</body>
+</html>
