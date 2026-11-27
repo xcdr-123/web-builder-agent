@@ -17,6 +17,7 @@ type ServersConfig struct {
 	Servers []ServerConfig `json:"servers"`
 }
 
+// LoadConfig 从指定路径加载 MCP 配置文件
 func LoadConfig(path string) ([]ServerConfig, error) {
 	data, err := os.ReadFile(path)
 	if err != nil {

@@ -156,17 +156,7 @@ func formatMCPResult(result *sdk.CallToolResult) (string, error) {
 
 	var output []string
 
-	// 优先提取结构化结果。
-	if structured, exists := value["structuredContent"]; exists &&
-		structured != nil {
-		encoded, err := json.Marshal(structured)
-		if err != nil {
-			return "", err
-		}
-		output = append(output, string(encoded))
-	}
-
-	// 提取普通文本内容。
+	// 优先提取普通文本内容。
 	if contents, ok := value["content"].([]interface{}); ok {
 		for _, item := range contents {
 			content, ok := item.(map[string]interface{})
@@ -174,12 +164,24 @@ func formatMCPResult(result *sdk.CallToolResult) (string, error) {
 				continue
 			}
 
-			if text, ok := content["text"].(string); ok {
+			if text, ok := content["text"].(string); ok && strings.TrimSpace(text) != "" {
 				output = append(output, text)
 				continue
 			}
 
 			encoded, err := json.Marshal(item)
+			if err != nil {
+				return "", err
+			}
+			output = append(output, string(encoded))
+		}
+	}
+
+	// 没有文本内容时，再退回结构化结果，避免同一份数据重复输出。
+	if len(output) == 0 {
+		if structured, exists := value["structuredContent"]; exists &&
+			structured != nil {
+			encoded, err := json.Marshal(structured)
 			if err != nil {
 				return "", err
 			}

@@ -42,8 +42,11 @@ func Connect(ctx context.Context, cfg ServerConfig) (*Client, error) {
 		cmd.Env = append(cmd.Env, key+"="+value)
 	}
 
-	// MCP Server 的错误日志输出到当前终端。
-	cmd.Stderr = os.Stderr
+	// MCP Server 通过 stdio 传递 JSON-RPC，stderr 是它自己的日志通道。
+	// 直接丢弃能避免 Server 的调试输出污染主 Agent 的终端，
+	// 也防止 PowerShell 5 把 stderr 任何输出当成错误。
+	// 如果以后需要排查 Server 崩溃，可以改成重定向到单独的日志文件。
+	cmd.Stderr = nil
 
 	// 使用 stdio 传输方式建立连接。
 	transport := &sdk.CommandTransport{

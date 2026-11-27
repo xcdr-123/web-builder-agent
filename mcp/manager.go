@@ -44,6 +44,8 @@ func (m *Manager) AddServer(
 }
 
 // GetClient 获取指定 MCP Server 的客户端。
+// 用于在需要调用 MCP Server 时，根据名称获取对应的客户端。
+// 如果客户端不存在，返回 nil 和 false。
 func (m *Manager) GetClient(name string) (*Client, bool) {
 	m.mu.RLock()
 	defer m.mu.RUnlock()

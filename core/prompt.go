@@ -21,9 +21,9 @@ const SystemPrompt = `
 7. 每次生成或修改网页后，都要调用 start_preview 工具，让用户在浏览器中直接查看结果。
 `
 
-// SummaryPrompt 用于把「已有长期记忆 + 本轮对话」压缩成新的记忆快照。
+// SummaryPrompt 用于把「已有长期记忆 + 本轮任务摘要」压缩成新的记忆快照。
 const SummaryPrompt = `
-你是一个对话记忆管理器。你的任务是把「已有长期记忆」和「本轮对话」合并，输出更新后的完整记忆。
+你是一个对话记忆管理器。你的任务是把「已有长期记忆」和「本轮任务摘要」合并，输出更新后的完整记忆。
 
 要求：
 1. 只输出一个 JSON 对象，不要输出任何解释、Markdown 代码块或多余文字。
@@ -35,6 +35,7 @@ const SummaryPrompt = `
   "user_preferences": ["用户明确表达的长期偏好"],
   "coding_preferences": ["用户的编码或技术偏好"],
   "project_information": ["关于项目的长期事实，如技术栈、目录结构、约定"],
+  "current_files": ["当前任务涉及的文件路径"],
   "current_project": "当前正在处理的项目或任务",
   "next_step": "下一步建议"
 }
@@ -42,4 +43,7 @@ const SummaryPrompt = `
 4. completed_tasks 与 pending_tasks 输出完整的最新列表：已完成的事项从 pending_tasks 中移除。
 5. 数组字段即使为空也必须输出 []。
 6. 所有内容使用中文，保持简洁。
+7. current_project、next_step 必须是字符串；如果当前没有对应内容，输出空字符串以清空旧值。
+8. 单条记忆保持简短，不要超过 200 字。
+9. current_files 输出本轮任务实际产出的文件；如果没有文件，输出 []。
 `

@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"strconv"
 	"strings"
 	"time"
 
@@ -15,7 +16,7 @@ import (
 	"web-builder-agent/tools"
 )
 
-// loadEnv 读取 .env 文件中的环境变量
+// loadEnv 读取 .env 文件中的环境变量，用于配置模型 API、基础 URL、模型名称等。
 func loadEnv() {
 	data, err := os.ReadFile(".env")
 	if err != nil {
@@ -43,6 +44,7 @@ func loadEnv() {
 	}
 }
 
+// main 主函数 ，负责初始化环境变量、加载记忆、创建会话、添加系统提示、注入长期记忆、注册工具、处理用户输入、生成 HTML、预览网页、保存网页、退出程序
 func main() {
 	if err := run(); err != nil {
 		log.Fatal(err)
@@ -50,6 +52,9 @@ func main() {
 }
 
 func run() error {
+	// 0. 启用终端 ANSI 颜色（重定向到文件时自动降级）
+	core.EnableColors()
+
 	// 1. 加载环境变量
 	loadEnv()
 
@@ -61,24 +66,19 @@ func run() error {
 		return fmt.Errorf("请检查 .env 文件中的模型配置")
 	}
 
-	// 2. 初始化记忆
+	//  初始化记忆 ，并加载长期记忆文件
+	// 用于存储用户与智能体的交互历史，确保在每次请求前可以访问到上一轮的记忆。
 	memory, err := core.NewMemory("memory/memory.json")
 	if err != nil {
 		return fmt.Errorf("记忆初始化失败: %w", err)
 	}
 
-	// 3. 初始化会话
+	// 3. 初始化会话 ，并添加系统提示 你是一个专业的网页创建助手
 	session := core.NewSession(core.SystemPrompt)
 
-	// 把长期记忆注入上下文，让模型在重启后仍能接续之前的工作
-	if memoryContext := memory.BuildContext(); memoryContext != "" {
-		session.AddMessage(core.Message{
-			Role:    "system",
-			Content: memoryContext,
-		})
-
-		fmt.Println("长期记忆已加载。")
-	}
+	// 长期记忆不再静态注入，由 Context Manager 在每次请求前刷新，
+	// 保证本轮写入的记忆在下一轮请求中可见。
+	fmt.Println("长期记忆已加载（每轮请求前自动刷新）。")
 
 	// 告诉 Agent 如何使用 Skill。
 	session.AddMessage(core.Message{
@@ -95,6 +95,7 @@ func run() error {
 	5. 加载完成后，遵循 Skill 中的规范执行任务。
 	6. Skill 是专业指导，不是工具。实际文件操作仍然使用 Go 工具或 MCP 工具。
 	7. 不要为了简单任务重复加载已经获得的 Skill 内容。
+	8. 如果 skill_load 返回了“可用资源”清单，只在确实需要时用 skill_resource 读取对应文件，不要一次加载全部资源。
 	`,
 	})
 
@@ -105,11 +106,11 @@ func run() error {
 	fileTool := &tools.FileTool{
 		Root: "workspace/generated",
 	}
-
+	// 注册网页工具
 	webTool := &tools.WebTool{
 		Files: fileTool,
 	}
-
+	// 注册预览工具
 	previewTool := &tools.PreviewTool{
 		Directory: "workspace/generated",
 		Port:      "8080",
@@ -124,7 +125,7 @@ func run() error {
 	// 6. 初始化 MCP 管理器
 	manager := mcp.NewManager()
 
-	// 使用独立上下文管理 MCP Server 的生命周期
+	// 使用独立上下文管理 MCP Server 的生命周期 ，确保在程序退出时关闭所有连接
 	appCtx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 	defer func() {
@@ -172,6 +173,9 @@ func run() error {
 	registry.Register(&tools.SkillTool{
 		Manager: skillManager,
 	})
+	registry.Register(&tools.SkillResourceTool{
+		Manager: skillManager,
+	})
 
 	fmt.Printf("Skill 初始化成功，共发现 %d 个 Skill。\n", len(availableSkills))
 
@@ -198,7 +202,20 @@ func run() error {
 		memory,
 	)
 
-	// 12. 启动命令行交互
+	// 12. 允许通过环境变量覆盖上下文预算
+	if value := os.Getenv("CONTEXT_MAX_TOKENS"); value != "" {
+		if tokens, err := strconv.Atoi(value); err == nil && tokens > 0 {
+			agent.MaxContextTokens = tokens
+		}
+	}
+
+	defer func() {
+		if !agent.Close(60 * time.Second) {
+			fmt.Println("提示: 退出时仍有收尾任务未完成，本次记忆或历史可能未保存")
+		}
+	}()
+
+	// 13. 启动命令行交互
 	fmt.Println("================================")
 	fmt.Println("       Go Web Builder Agent")
 	fmt.Println("================================")
@@ -225,13 +242,17 @@ func run() error {
 			break
 		}
 
-		// 每次对话设置 180 秒超时
+		// 每次对话最多 10 分钟
 		ctx, cancel := context.WithTimeout(
 			context.Background(),
-			180*time.Second,
+			10*time.Minute,
 		)
 
-		result, err := agent.Chat(ctx, input)
+		_, err := agent.Chat(ctx, input, func(reply string) {
+			fmt.Println()
+			fmt.Println("Agent >", reply)
+			fmt.Println()
+		})
 		cancel()
 
 		if err != nil {
@@ -239,9 +260,11 @@ func run() error {
 			continue
 		}
 
-		fmt.Println()
-		fmt.Println("Agent >", result)
-		fmt.Println()
+		// 等收尾流水线完成后再显示下一个提示符，
+		// 保证终端顺序是“回复 → 检查/摘要/记忆/历史 → You >”。
+		if !agent.WaitCompletion(60 * time.Second) {
+			fmt.Println("提示: 收尾流水线未在 60 秒内完成，将在后台继续")
+		}
 	}
 
 	if err := scanner.Err(); err != nil {
