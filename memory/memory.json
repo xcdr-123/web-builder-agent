@@ -1,25 +1,17 @@
 {
     "memory": {
         "user_preferences": [],
-        "coding_preferences": [
-            "网页项目采用 HTML/CSS/JS 三文件分离结构",
-            "使用 ES Module 语法时需确保 script 标签添加 type=\"module\" 属性"
-        ],
-        "project_information": [
-            "workspace/generated 目录用于存放生成的网页文件，预览服务直接读取此根目录",
-            "预览服务默认运行在 http://localhost:8080"
-        ]
+        "coding_preferences": [],
+        "project_information": []
     },
     "summary": {
-        "conversation_summary": "用户已删除 workspace/generated 下的全部网页文件，并清理了相关的任务记录与历史日志。",
-        "completed_tasks": [
-            "清理生成的网页文件与相关记忆记录"
-        ],
+        "conversation_summary": "",
+        "completed_tasks": [],
         "pending_tasks": []
     },
     "context": {
         "current_project": "",
         "current_files": [],
-        "next_step": "等待用户提出新的网页生成需求"
+        "next_step": ""
     }
 }
